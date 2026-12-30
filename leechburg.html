@@ -233,6 +233,43 @@ function render() {
 
   drawCourt(c === 1, d, s55 === 1);
   drawHist(cur.hist);
+  logScoutEvent(c, d, to, s55, sl, p50, cur);
+}
+
+const __RHS_SID = (function(){
+  try {
+    const k = "rhs_sid";
+    const s = sessionStorage.getItem(k) || (Math.random().toString(36).slice(2) + Date.now().toString(36));
+    sessionStorage.setItem(k, s);
+    return s;
+  } catch (_) { return "anon"; }
+})();
+let __RHS_INIT = false;
+function logScoutEvent(c, d, to, s55, sl, p50, cur) {
+  if (!location.protocol.startsWith("http")) return;
+  const ev = __RHS_INIT ? "what_if" : "page_view";
+  __RHS_INIT = true;
+  const tgs = [];
+  if (to) tgs.push("CutTO-20%");
+  if (s55) tgs.push("#55Inside");
+  if (sl) tgs.push("SlowTempo");
+  if (p50) tgs.push("Protect#50");
+  fetch("/api/event", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      event: ev,
+      game: "leechburg",
+      session_id: __RHS_SID,
+      counter: c,
+      defender: d,
+      toggles: tgs.join(", "),
+      win_pct: cur.wp,
+      margin: cur.mm,
+      score: cur.rhs + "-" + cur.opp
+    }),
+    keepalive: true
+  }).catch(() => {});
 }
 
 applyPreset("base");

@@ -28,5 +28,18 @@
     <div class="desc">Regime C physical half-court man upset blueprint, tempo/turnover toggles &amp; margin distribution.</div>
   </a>
 </div>
+<script>
+(function(){
+  if (!location.protocol.startsWith("http")) return;
+  const sid = sessionStorage.getItem("rhs_sid") || (Math.random().toString(36).slice(2) + Date.now().toString(36));
+  sessionStorage.setItem("rhs_sid", sid);
+  fetch("/api/event", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({event: "page_view", game: "menu", session_id: sid}),
+    keepalive: true
+  }).catch(() => {});
+})();
+</script>
 </body>
 </html>
